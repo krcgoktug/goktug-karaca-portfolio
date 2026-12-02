@@ -28,6 +28,21 @@
       "source": "/cv.pdf",
       "destination": "/resume",
       "permanent": false
+    },
+    {
+      "source": "/tr/resume",
+      "destination": "/tr/cv",
+      "permanent": false
+    },
+    {
+      "source": "/tr/resume/",
+      "destination": "/tr/cv",
+      "permanent": false
+    },
+    {
+      "source": "/tr/cv.pdf",
+      "destination": "/tr/cv",
+      "permanent": false
     }
   ],
   "headers": [
@@ -41,6 +56,23 @@
         {
           "key": "Content-Disposition",
           "value": "inline; filename=\"Goktug_Karaca_Resume.pdf\""
+        },
+        {
+          "key": "X-Content-Type-Options",
+          "value": "nosniff"
+        }
+      ]
+    },
+    {
+      "source": "/Goktug_Karaca_CV_TR.pdf",
+      "headers": [
+        {
+          "key": "Content-Type",
+          "value": "application/pdf"
+        },
+        {
+          "key": "Content-Disposition",
+          "value": "inline; filename=\"Goktug_Karaca_CV_TR.pdf\""
         },
         {
           "key": "X-Content-Type-Options",

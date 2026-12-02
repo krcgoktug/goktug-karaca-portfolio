@@ -7,6 +7,7 @@ interface Props {
 
 const { lang } = Astro.props as Props;
 const t = I18N[lang];
+const cvHref = lang === "tr" ? "/tr/cv" : "/resume";
 const base = lang === "tr" ? "/tr/" : "/";
 
 /* icon only shows on the mobile bar, so it carries the five that matter most */
@@ -76,7 +77,7 @@ const items = [
 
         <li class="flex-1 md:flex-none">
           <a
-            href="/resume"
+            href={cvHref}
             class="flex flex-col items-center gap-1 text-[var(--white-icon)] hover:text-white transition-colors text-[11px] md:text-sm whitespace-nowrap"
           >
             <span class="md:hidden flex items-center justify-center w-6 h-6">

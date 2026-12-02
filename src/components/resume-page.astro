@@ -1,0 +1,218 @@
+---
+/* The PDF viewer behind /resume (English) and /tr/cv (Turkish). Both pages
+   render this with their own language, so the two CVs share one layout and a
+   language switch that points at the other. */
+import type { Lang } from "@/data/content";
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props as Props;
+
+const PAGES = {
+  en: {
+    path: "/resume",
+    pdf: "/Goktug_Karaca_Resume.pdf",
+    heading: "Göktuğ Karaca — Résumé",
+    desc: "Göktuğ Karaca's résumé (PDF).",
+    back: "← Back to site",
+    home: "/",
+    open: "Open PDF ↗",
+    download: "Download",
+    frame: "Göktuğ Karaca résumé PDF",
+  },
+  tr: {
+    path: "/tr/cv",
+    pdf: "/Goktug_Karaca_CV_TR.pdf",
+    heading: "Göktuğ Karaca — CV",
+    desc: "Göktuğ Karaca'nın Türkçe CV'si (PDF).",
+    back: "← Siteye dön",
+    home: "/tr/",
+    open: "PDF'i aç ↗",
+    download: "İndir",
+    frame: "Göktuğ Karaca Türkçe CV PDF",
+  },
+} as const;
+
+const page = PAGES[lang];
+const site = "https://www.goktugkaraca.com";
+---
+
+<!doctype html>
+<html lang={lang}>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{page.heading}</title>
+    <meta name="description" content={page.desc} />
+    <meta name="theme-color" content="#101010" />
+    <link rel="canonical" href={site + page.path} />
+    <link rel="alternate" hreflang="en" href={site + PAGES.en.path} />
+    <link rel="alternate" hreflang="tr" href={site + PAGES.tr.path} />
+    <link rel="icon" type="image/svg+xml" href="/assets/gk-favicon.svg" />
+    <link
+      rel="preload"
+      href="/fonts/montserrat-latin-ext-wght-normal.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin="anonymous"
+    />
+  </head>
+
+  <body>
+    <header class="bar">
+      <h1>{page.heading}</h1>
+      <nav class="actions">
+        <span class="lang" aria-label={lang === "tr" ? "CV dili" : "Résumé language"}>
+          <a
+            href={PAGES.en.path}
+            hreflang="en"
+            aria-current={lang === "en" ? "page" : undefined}>EN</a
+          >
+          <a
+            href={PAGES.tr.path}
+            hreflang="tr"
+            aria-current={lang === "tr" ? "page" : undefined}>TR</a
+          >
+        </span>
+        <a class="btn" href={page.home}>{page.back}</a>
+        <a class="btn" href={page.pdf} target="_blank" rel="noreferrer">{page.open}</a>
+        <a class="btn" href={page.pdf} download>{page.download}</a>
+      </nav>
+    </header>
+
+    <main class="viewer">
+      <iframe src={page.pdf + "#view=FitH"} title={page.frame}></iframe>
+    </main>
+  </body>
+</html>
+
+<style is:global>
+  @font-face {
+    font-family: "Montserrat Variable";
+    src: url("/fonts/montserrat-latin-ext-wght-normal.woff2")
+      format("woff2-variations");
+    font-weight: 100 900;
+    font-style: normal;
+    font-display: swap;
+  }
+
+  :root {
+    --background: #101010;
+    --sec: #ff5c2b;
+    --white: #dfdfdf;
+    --white-icon: #f3f3f398;
+    --white-icon-tr: #f3f3f310;
+  }
+
+  * {
+    font-family: "Montserrat Variable", -apple-system, system-ui, sans-serif;
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  body {
+    min-height: 100vh;
+    background: var(--background);
+    color: var(--white);
+    display: flex;
+    flex-direction: column;
+    gap: 0.9rem;
+    padding: clamp(0.9rem, 3vw, 2rem);
+  }
+
+  .bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 1rem;
+    border-bottom: 1px solid #ffffff10;
+    padding-bottom: 0.9rem;
+  }
+
+  .bar h1 {
+    font-size: clamp(1.05rem, 3vw, 1.5rem);
+    font-weight: 600;
+  }
+
+  .actions {
+    display: flex;
+    align-items: center;
+    gap: 0.45rem;
+    flex-wrap: wrap;
+  }
+
+  .btn {
+    font-size: 0.8rem;
+    text-decoration: none;
+    color: var(--white-icon);
+    border: 1px solid var(--white-icon-tr);
+    background: #1414149c;
+    border-radius: 0.75rem;
+    padding: 0.6rem 0.9rem;
+    transition:
+      color 240ms,
+      border-color 240ms,
+      background 240ms;
+  }
+
+  .btn:hover {
+    color: var(--white);
+    border-color: var(--sec);
+    background: var(--white-icon-tr);
+  }
+
+  /* EN | TR: the current language is the highlighted half */
+  .lang {
+    display: inline-flex;
+    border: 1px solid var(--white-icon-tr);
+    background: #1414149c;
+    border-radius: 0.75rem;
+    overflow: hidden;
+  }
+
+  .lang a {
+    font-size: 0.8rem;
+    letter-spacing: 0.08em;
+    text-decoration: none;
+    color: var(--white-icon);
+    padding: 0.6rem 0.8rem;
+    transition:
+      color 240ms,
+      background 240ms;
+  }
+
+  .lang a:hover {
+    color: var(--white);
+    background: var(--white-icon-tr);
+  }
+
+  .lang a[aria-current="page"] {
+    color: var(--sec);
+    background: #ff5c2b14;
+  }
+
+  .viewer {
+    position: relative;
+    flex: 1;
+    min-height: 72vh;
+    border: 1px solid var(--white-icon-tr);
+    border-radius: 1rem;
+    overflow: hidden;
+    background: #0b0b0b;
+  }
+
+  /* height:100% never resolved against a flex item sized by min-height, so the
+     PDF sat in the iframe's default 150px; fill the box absolutely instead */
+  .viewer iframe {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    border: 0;
+    display: block;
+  }
+</style>

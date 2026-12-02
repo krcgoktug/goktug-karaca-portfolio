@@ -7,6 +7,7 @@ interface Props {
 
 const { lang } = Astro.props as Props;
 const t = I18N[lang];
+const cvHref = lang === "tr" ? "/tr/cv" : "/resume";
 
 const socials = [
   {
@@ -93,7 +94,7 @@ const facts = [
             ))
           }
           <a
-            href="/resume"
+            href={cvHref}
             class="ml-1 text-sm text-[var(--white-icon)] hover:text-white transition border border-[var(--white-icon-tr)] bg-[#1414149c] hover:bg-[var(--white-icon-tr)] rounded-xl px-4 py-[0.9rem]"
             >{t.nav_resume}</a
           >
